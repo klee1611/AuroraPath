@@ -5,6 +5,8 @@
 > A real-time, carbon-optimized dashboard for aurora borealis sightings.
 > Built for the [dev.to Earth Day Weekend Challenge](https://dev.to/challenges/weekend-2026-04-16).
 
+**Live demo:** [aurora-path.vercel.app](https://aurora-path.vercel.app)
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/klee1611/AuroraPath)
 
 ---
@@ -23,9 +25,37 @@ AuroraPath connects people with Earth's most spectacular natural phenomenon — 
 
 ## 🎬 Demo
 
+Try it live: **[aurora-path.vercel.app](https://aurora-path.vercel.app)** (real-time NOAA data).
+
 <video src="https://github.com/klee1611/AuroraPath/raw/main/public/Aurora_Path_User_Guide.mp4" controls width="100%"></video>
 
 > Can't see the video? [Download it here](https://github.com/klee1611/AuroraPath/raw/main/public/Aurora_Path_User_Guide.mp4).
+
+---
+
+## 👤 My Role
+
+AuroraPath is a solo project: I designed and built it end to end, from the product idea to
+the production deployment.
+
+- **Product & UI**: concept, dashboard design, and the bilingual (English / Traditional Chinese) interface
+- **Frontend**: Next.js App Router dashboard in TypeScript and Tailwind CSS, plus the interactive react-leaflet map with the NOAA aurora oval
+- **Data integration**: NOAA SWPC feeds (OVATION aurora probability, propagated solar wind, G/R/S scales)
+- **AI**: Gemini-powered Green Path recommendations for low-carbon viewing trips
+- **Auth & security**: Auth0 user login plus a separate machine-to-machine identity for the AI agent, Upstash Redis quotas, IP rate limiting, and CSP hardening
+- **Quality & delivery**: Jest test suite, GitHub Actions CI, and Vercel deployment
+
+---
+
+## ✨ Highlights
+
+- **NOAA's own forecast, not a homemade score.** The headline aurora chance comes straight from NOAA SWPC's operational OVATION Prime model ([details](#-aurora-chance)).
+- **Fails honestly.** If the OVATION feed is down, the dashboard shows no number (`null`) and Green Path returns `503` rather than guessing.
+- **Privacy by default.** The client rounds coordinates to 0.1° before sending them, and reverse geocoding goes through a server-side Nominatim proxy so third parties never see your GPS position.
+- **Abuse controls.** Per-IP rate limits on the public APIs, a per-user daily Gemini quota in Upstash Redis, an Auth0 session required for Green Path, and a Content Security Policy.
+- **Two-layer identity.** The Gemini agent runs under its own Auth0 machine-to-machine identity, separate from any end user.
+- **Bilingual UI.** Switch between English and Traditional Chinese (繁中) from the header.
+- **Tested.** 120 Jest tests across 7 suites cover the NOAA ingestion, OVATION lookup, rate limiting, and API routes.
 
 ---
 
