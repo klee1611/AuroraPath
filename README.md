@@ -51,7 +51,7 @@ the production deployment.
 
 - **NOAA's own forecast, not a homemade score.** The headline aurora chance comes straight from NOAA SWPC's operational OVATION Prime model ([details](#-aurora-chance)).
 - **Fails honestly.** If the OVATION feed is down, the dashboard shows no number (`null`) and Green Path returns `503` rather than guessing.
-- **Privacy by default.** The client rounds coordinates to 0.1° before sending them, and reverse geocoding goes through a server-side Nominatim proxy so third parties never see your GPS position.
+- **Rounded location for dashboard queries.** Dashboard aurora-chance queries round the observer's coordinates to 0.1° (~11 km) before sending them to `/api/aurora`, and the server rounds again. Green Path is different: it sends the browser's coordinates to `/api/green-path` and to the server-side `/api/geocode` proxy, which forwards them to Nominatim for reverse geocoding, and the Green Path prompt passes them to Gemini.
 - **Abuse controls.** Per-IP rate limits on the public APIs, a per-user daily Gemini quota in Upstash Redis, an Auth0 session required for Green Path, and a Content Security Policy.
 - **Two-layer identity.** The Gemini agent runs under its own Auth0 machine-to-machine identity, separate from any end user.
 - **Bilingual UI.** Switch between English and Traditional Chinese (繁中) from the header.

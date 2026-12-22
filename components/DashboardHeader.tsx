@@ -90,7 +90,7 @@ export default function DashboardHeader({ avs, lastUpdated, isMockData }: Dashbo
         </div>
 
         {/* Right side: language switcher + auth */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Language switcher */}
           <div className="flex items-center shrink-0 rounded-lg border border-aurora-border overflow-hidden">
             {LOCALES.map((loc) => (
@@ -113,21 +113,21 @@ export default function DashboardHeader({ avs, lastUpdated, isMockData }: Dashbo
           {isLoading ? (
             <div className="skeleton w-20 h-8" />
           ) : user ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               {user.picture && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={user.picture}
                   alt={user.name ?? 'User'}
-                  className="w-7 h-7 rounded-full ring-1 ring-aurora-green/50"
+                  className="hidden min-[360px]:block w-7 h-7 shrink-0 rounded-full ring-1 ring-aurora-green/50"
                 />
               )}
-              <span className="hidden sm:block text-sm text-gray-300 max-w-[120px] truncate">
+              <span className="hidden sm:block min-w-0 text-sm text-gray-300 max-w-[120px] truncate">
                 {user.name}
               </span>
               <a
                 href="/api/v1/auth/logout"
-                className="text-xs text-gray-500 hover:text-gray-300 transition-colors px-2 py-1 rounded"
+                className="text-xs text-gray-500 hover:text-gray-300 transition-colors px-1.5 sm:px-2 py-1 rounded whitespace-nowrap shrink-0"
               >
                 {t.signOut}
               </a>
