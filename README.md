@@ -5,6 +5,8 @@
 > A real-time, carbon-optimized dashboard for aurora borealis sightings.
 > Built for the [dev.to Earth Day Weekend Challenge](https://dev.to/challenges/weekend-2026-04-16).
 
+**Live demo:** [aurora-path.vercel.app](https://aurora-path.vercel.app)
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/klee1611/AuroraPath)
 
 ---
@@ -23,9 +25,23 @@ AuroraPath connects people with Earth's most spectacular natural phenomenon — 
 
 ## 🎬 Demo
 
+Try it live: **[aurora-path.vercel.app](https://aurora-path.vercel.app)** (real-time NOAA data).
+
 <video src="https://github.com/klee1611/AuroraPath/raw/main/public/Aurora_Path_User_Guide.mp4" controls width="100%"></video>
 
 > Can't see the video? [Download it here](https://github.com/klee1611/AuroraPath/raw/main/public/Aurora_Path_User_Guide.mp4).
+
+---
+
+## ✨ Highlights
+
+- **NOAA's own forecast, not a homemade score.** The headline aurora chance comes straight from NOAA SWPC's operational OVATION Prime model ([details](#-aurora-chance)).
+- **Fails honestly.** If the OVATION feed is down, the dashboard shows no number (`null`) and Green Path returns `503` rather than guessing.
+- **Rounded location for dashboard queries.** Dashboard aurora-chance queries round the observer's coordinates to 0.1° (~11 km) before sending them to `/api/aurora`, and the server rounds again. Green Path is different: it sends the browser's coordinates to `/api/green-path` and to the server-side `/api/geocode` proxy, which forwards them to Nominatim for reverse geocoding, and the Green Path prompt passes them to Gemini.
+- **Abuse controls.** Per-IP rate limits on the public APIs, a per-user daily Gemini quota in Upstash Redis, an Auth0 session required for Green Path, and a Content Security Policy.
+- **Two-layer identity.** The Gemini agent runs under its own Auth0 machine-to-machine identity, separate from any end user.
+- **Bilingual UI.** Switch between English and Traditional Chinese (繁中) from the header.
+- **Tested.** 120 Jest tests across 7 suites cover the NOAA ingestion, OVATION lookup, rate limiting, and API routes.
 
 ---
 
