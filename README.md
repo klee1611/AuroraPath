@@ -33,20 +33,6 @@ Try it live: **[aurora-path.vercel.app](https://aurora-path.vercel.app)** (real-
 
 ---
 
-## 👤 My Role
-
-AuroraPath is a solo project: I designed and built it end to end, from the product idea to
-the production deployment.
-
-- **Product & UI**: concept, dashboard design, and the bilingual (English / Traditional Chinese) interface
-- **Frontend**: Next.js App Router dashboard in TypeScript and Tailwind CSS, plus the interactive react-leaflet map with the NOAA aurora oval
-- **Data integration**: NOAA SWPC feeds (OVATION aurora probability, propagated solar wind, G/R/S scales)
-- **AI**: Gemini-powered Green Path recommendations for low-carbon viewing trips
-- **Auth & security**: Auth0 user login plus a separate machine-to-machine identity for the AI agent, Upstash Redis quotas, IP rate limiting, and CSP hardening
-- **Quality & delivery**: Jest test suite, GitHub Actions CI, and Vercel deployment
-
----
-
 ## ✨ Highlights
 
 - **NOAA's own forecast, not a homemade score.** The headline aurora chance comes straight from NOAA SWPC's operational OVATION Prime model ([details](#-aurora-chance)).
